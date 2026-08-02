@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AD Cafe - Enjoy The Most Delicious Coffee</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#" onclick="showPage('home')">☕ SK Cafe</a>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="active" data-page="home" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" data-page="about" onclick="showPage('about')">About</a></li>
+                <li><a href="#" data-page="menu" onclick="showPage('menu')">Menu</a></li>
+                <li><a href="#" data-page="contact" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="#" class="wishlist-icon" id="wishlistToggle" onclick="openWishlist()">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count" id="wishlistCount">0</span>
+                </a>
+                <a href="#" class="cart-icon" id="cartToggle" onclick="openCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- ========== MOBILE OVERLAY ========== -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+    
+    <!-- ========== PAGES CONTAINER ========== -->
+    <div class="pages-container">
+        
+        <!-- ===== HOME PAGE ===== -->
+        <section class="page active" id="page-home">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="typewriter">Enjoy The Most Delicious Coffee</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Start Your Day With Coffee, Enhancing Productivity And Mood.<br />
+                        Its Invigorating Aroma Sets A Focused Tone For Tackling Tasks With Renewed Energy And Positivity.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary" onclick="showPage('menu')">Explore <i class="fas fa-arrow-right"></i></a>
+                        <a href="#" class="btn btn-secondary" onclick="openCart()">Order Coffee <i class="fas fa-coffee"></i></a>
+                    </div>
+                    
+                    <!-- Weather Suggestion -->
+                    <div class="weather-suggestion" id="weatherSuggestion">
+                        <i class="fas fa-cloud-sun"></i>
+                        <span id="weatherText">Loading weather...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Busyness Bar -->
+            <div class="busyness-bar">
+                <div class="busyness-container">
+                    <i class="fas fa-users"></i>
+                    <span>Cafe Status:</span>
+                    <span class="busyness-status" id="busynessStatus">🟢 Quiet</span>
+                    <span class="busyness-detail" id="busynessDetail">Great for working!</span>
+                </div>
+            </div>
+            
+            <!-- Featured Products -->
+            <section class="products">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Our Signature <span>Coffee</span></h2>
+                        <p>Handcrafted with love and the finest beans</p>
+                    </div>
+                    
+                    <div class="product-grid" id="featuredGrid">
+                        <!-- Featured items loaded by JS -->
+                    </div>
+                    
+                    <div class="product-footer">
+                        <a href="#" class="btn btn-outline" onclick="showPage('menu')">View Full Menu <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Coffee Quiz -->
+            <section class="quiz-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>☕ Coffee <span>Quiz</span></h2>
+                        <p>Find your perfect coffee match!</p>
+                    </div>
+                    
+                    <div class="quiz-container" id="quizContainer">
+                        <!-- Quiz loaded by JS -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Testimonials -->
+            <section class="testimonials">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>What Our <span>Customers Say</span></h2>
+                    </div>
+                    
+                    <div class="testimonial-grid">
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p>"Best coffee in town! The atmosphere is amazing and the baristas are so friendly."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Sarah" />
+                                <div>
+                                    <h4>Sarah Johnson</h4>
+                                    <span>Regular Customer</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p>"I love the variety! From coffee to pasta, everything is amazing."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Michael" />
+                                <div>
+                                    <h4>Michael Chen</h4>
+                                    <span>Food Lover</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">★★★★</div>
+                            <p>"Great place to work remotely. Fast WiFi and the best ambiance in Melbourne."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Emily" />
+                                <div>
+                                    <h4>Emily Watson</h4>
+                                    <span>Remote Worker</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Instagram Feed -->
+            <section class="instagram-feed">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Follow Us <span>@adcafe</span></h2>
+                        <a href="#" class="btn btn-outline">View All <i class="fab fa-instagram"></i></a>
+                    </div>
+                    
+                    <div class="insta-grid">
+                        <div class="insta-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&h=300&fit=crop" alt="Coffee" /></div>
+                        <div class="insta-item"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=300&h=300&fit=crop" alt="Coffee" /></div>
+                        <div class="insta-item"><img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=300&h=300&fit=crop" alt="Coffee" /></div>
+                        <div class="insta-item"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&h=300&fit=crop" alt="Coffee" /></div>
+                        <div class="insta-item"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300&h=300&fit=crop" alt="Coffee" /></div>
+                        <div class="insta-item"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300&h=300&fit=crop" alt="Coffee" /></div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        
+        <!-- ===== ABOUT PAGE ===== -->
+        <section class="page" id="page-about">
+            <div class="page-hero" style="background:linear-gradient(135deg, #4A3222, #6F4E37);padding:120px 24px 60px;text-align:center;color:white;">
+                <h1 style="font-family:var(--font-primary);font-size:3.5rem;">About <span style="color:var(--secondary);">SK Cafe</span></h1>
+                <p style="font-size:1.2rem;opacity:0.8;margin-top:10px;">Where every cup tells a story</p>
+            </div>
+            
+            <div class="about-content" style="padding:60px 24px;background:var(--cream);">
+                <div class="container">
+                    <div class="about-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+                        <div>
+                            <h2 style="font-family:var(--font-primary);font-size:2.4rem;color:var(--dark);margin-bottom:20px;">
+                                Our <span style="color:var(--primary);">Story</span>
+                            </h2>
+                            <p style="color:var(--text-light);line-height:1.8;margin-bottom:16px;">
+                                Founded in 2015, SK Cafe started with a simple dream: to serve the perfect cup of coffee 
+                                in a space that feels like home. Our founder, a passionate coffee lover, traveled across 
+                                the world to source the finest beans and perfect the art of roasting.
+                            </p>
+                            <p style="color:var(--text-light);line-height:1.8;margin-bottom:16px;">
+                                Today, we're proud to be Melbourne's favorite neighborhood cafe, known for our warm 
+                                hospitality, beautiful interiors, and of course, our exceptional coffee.
+                            </p>
+                            <p style="color:var(--text-light);line-height:1.8;">
+                                Every cup we serve is a reflection of our commitment to quality, sustainability, and 
+                                community. We believe that coffee is more than just a drink - it's an experience that 
+                                brings people together.
+                            </p>
+                            <div style="margin-top:24px;display:flex;gap:30px;flex-wrap:wrap;">
+                                <div><h3 style="color:var(--primary);font-size:2rem;">2015</h3><p style="color:var(--text-light);">Founded</p></div>
+                                <div><h3 style="color:var(--primary);font-size:2rem;">50+</h3><p style="color:var(--text-light);">Coffee Varieties</p></div>
+                                <div><h3 style="color:var(--primary);font-size:2rem;">10k+</h3><p style="color:var(--text-light);">Happy Customers</p></div>
+                            </div>
+                        </div>
+                        <div style="background:var(--white);border-radius:16px;padding:40px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.1);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&h=400&fit=crop" alt="Coffee Shop" style="border-radius:12px;width:100%;max-height:300px;object-fit:cover;" />
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;">
+                        <div style="background:var(--white);padding:30px;border-radius:16px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.05);">
+                            <i class="fas fa-seedling" style="font-size:3rem;color:var(--primary);"></i>
+                            <h3 style="margin:12px 0;">Sustainable Sourcing</h3>
+                            <p style="color:var(--text-light);">We source our beans directly from ethical farms worldwide.</p>
+                        </div>
+                        <div style="background:var(--white);padding:30px;border-radius:16px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.05);">
+                            <i class="fas fa-heart" style="font-size:3rem;color:var(--primary);"></i>
+                            <h3 style="margin:12px 0;">Made With Love</h3>
+                            <p style="color:var(--text-light);">Every drink is handcrafted with passion and care.</p>
+                        </div>
+                        <div style="background:var(--white);padding:30px;border-radius:16px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.05);">
+                            <i class="fas fa-users" style="font-size:3rem;color:var(--primary);"></i>
+                            <h3 style="margin:12px 0;">Community First</h3>
+                            <p style="color:var(--text-light);">A welcoming space for everyone to connect and create.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== MENU PAGE ===== -->
+        <section class="page" id="page-menu">
+            <div class="page-hero" style="background:linear-gradient(135deg, #6F4E37, #4A3222);padding:120px 24px 60px;text-align:center;color:white;">
+                <h1 style="font-family:var(--font-primary);font-size:3.5rem;">Our <span style="color:var(--secondary);">Menu</span></h1>
+                <p style="font-size:1.2rem;opacity:0.8;margin-top:10px;">Discover our delicious selection</p>
+            </div>
+            
+            <div class="menu-content" style="padding:60px 24px;background:var(--cream);">
+                <div class="container">
+                    <div class="menu-categories" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;">
+                        <button class="btn btn-primary menu-filter active" data-filter="all">All</button>
+                        <button class="btn btn-outline menu-filter" data-filter="hot-coffee">☕ Hot Coffee</button>
+                        <button class="btn btn-outline menu-filter" data-filter="cold-coffee">🧊 Cold Coffee</button>
+                        <button class="btn btn-outline menu-filter" data-filter="snacks">🍿 Snacks</button>
+                        <button class="btn btn-outline menu-filter" data-filter="fast-food">🍝 Fast Food</button>
+                        <button class="btn btn-outline menu-filter" data-filter="beverages">🥤 Beverages</button>
+                    </div>
+                    
+                    <div class="product-grid" id="menuGrid">
+                        <!-- All items loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== CONTACT PAGE ===== -->
+        <section class="page" id="page-contact">
+            <div class="page-hero" style="background:linear-gradient(135deg, #4A3222, #6F4E37);padding:120px 24px 60px;text-align:center;color:white;">
+                <h1 style="font-family:var(--font-primary);font-size:3.5rem;">Contact <span style="color:var(--secondary);">Us</span></h1>
+                <p style="font-size:1.2rem;opacity:0.8;margin-top:10px;">We'd love to hear from you!</p>
+            </div>
+            
+            <div class="contact-content" style="padding:60px 24px;background:var(--cream);">
+                <div class="container">
+                    <div class="contact-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;">
+                        <!-- Contact Form -->
+                        <div style="background:var(--white);padding:40px;border-radius:16px;box-shadow:var(--shadow);">
+                            <h2 style="font-family:var(--font-primary);font-size:1.8rem;margin-bottom:24px;">Send Us a <span style="color:var(--primary);">Message</span></h2>
+                            <form id="contactForm" onsubmit="handleContactForm(event)">
+                                <div style="margin-bottom:16px;">
+                                    <label style="display:block;font-weight:600;margin-bottom:6px;">Your Name</label>
+                                    <input type="text" id="contactName" placeholder="Enter your name" required style="width:100%;padding:12px 16px;border:2px solid #E5D5C5;border-radius:8px;font-family:var(--font-body);" />
+                                </div>
+                                <div style="margin-bottom:16px;">
+                                    <label style="display:block;font-weight:600;margin-bottom:6px;">Email Address</label>
+                                    <input type="email" id="contactEmail" placeholder="Enter your email" required style="width:100%;padding:12px 16px;border:2px solid #E5D5C5;border-radius:8px;font-family:var(--font-body);" />
+                                </div>
+                                <div style="margin-bottom:16px;">
+                                    <label style="display:block;font-weight:600;margin-bottom:6px;">Subject</label>
+                                    <input type="text" id="contactSubject" placeholder="Subject" style="width:100%;padding:12px 16px;border:2px solid #E5D5C5;border-radius:8px;font-family:var(--font-body);" />
+                                </div>
+                                <div style="margin-bottom:16px;">
+                                    <label style="display:block;font-weight:600;margin-bottom:6px;">Message</label>
+                                    <textarea id="contactMessage" rows="4" placeholder="Your message..." required style="width:100%;padding:12px 16px;border:2px solid #E5D5C5;border-radius:8px;font-family:var(--font-body);resize:vertical;"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width:100%;">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Contact Info -->
+                        <div>
+                            <h2 style="font-family:var(--font-primary);font-size:1.8rem;margin-bottom:24px;">Get in <span style="color:var(--primary);">Touch</span></h2>
+                            <div style="background:var(--white);padding:30px;border-radius:16px;box-shadow:var(--shadow);margin-bottom:24px;">
+                                <div style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #f5f5f5;">
+                                    <i class="fas fa-map-marker-alt" style="font-size:1.5rem;color:var(--primary);width:40px;"></i>
+                                    <div>
+                                        <h4>Address</h4>
+                                        <p style="color:var(--text-light);">Ahmedabad, India</p>
+                                    </div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #f5f5f5;">
+                                    <i class="fas fa-phone" style="font-size:1.5rem;color:var(--primary);width:40px;"></i>
+                                    <div>
+                                        <h4>Phone</h4>
+                                        <p style="color:var(--text-light);">+91 47242 58152</p>
+                                    </div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:16px;padding:12px 0;">
+                                    <i class="fas fa-envelope" style="font-size:1.5rem;color:var(--primary);width:40px;"></i>
+                                    <div>
+                                        <h4>Email</h4>
+                                        <p style="color:var(--text-light);">info@adcafe.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="background:var(--white);padding:30px;border-radius:16px;box-shadow:var(--shadow);">
+                                <h3 style="font-family:var(--font-primary);margin-bottom:12px;">Opening Hours</h3>
+                                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f5f5f5;">
+                                    <span>Monday - Friday</span>
+                                    <span style="font-weight:600;">8:00 AM - 9:00 PM</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f5f5f5;">
+                                    <span>Saturday - Sunday</span>
+                                    <span style="font-weight:600;">9:00 AM - 10:00 PM</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;padding:8px 0;">
+                                    <span style="color:var(--primary);font-weight:700;">Open 7 Days a Week</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Google Maps -->
+                    <div style="margin-top:60px;background:var(--white);padding:20px;border-radius:16px;box-shadow:var(--shadow);">
+                        <h3 style="font-family:var(--font-primary);margin-bottom:16px;text-align:center;">Find Us <span style="color:var(--primary);">Here</span></h3>
+                        <div style="border-radius:12px;overflow:hidden;height:300px;background:#f0f0f0;">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509465!2d144.9631573153167!3d-37.81410797975158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d5df1f5f3f3%3A0x5045675218ce6e0!2sMelbourne%20VIC%203000%2C%20Australia!5e0!3m2!1sen!2sin!4v1640000000000" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy"
+                                title="AD Cafe Location"
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>☕ SK Cafe</h3>
+                    <p>Where every cup tells a story. Serving the finest coffee in Melbourne since 2015.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-spotify"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('about')">About</a></li>
+                        <li><a href="#" onclick="showPage('menu')">Menu</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>Ahmedabad ,India</li>
+                        <li><i class="fas fa-phone"></i> +91 47242 58152</li>
+                        <li><i class="fas fa-envelope"></i> info@skcafe.com</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul>
+                        <li><strong>Mon - Fri:</strong> 8:00 AM - 9:00 PM</li>
+                        <li><strong>Sat - Sun:</strong> 9:00 AM - 10:00 PM</li>
+                        <li><strong>Open 7 Days a Week</strong></li>
+                    </ul>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your Email" id="newsletterInput" />
+                        <button onclick="subscribeNewsletter()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 AD Cafe. All rights reserved. Made with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ========== STICKY ORDER BUTTON ========== -->
+    <div class="sticky-order">
+        <a href="#" class="sticky-btn" onclick="openCart()">
+            <i class="fas fa-coffee"></i> Order Now
+        </a>
+    </div>
+    
+    <!-- ========== CART SIDEBAR ========== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close" onclick="closeCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹ 0.00</span>
+            </div>
+            <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    
+    <!-- ========== WISHLIST SIDEBAR ========== -->
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="wishlist-header">
+            <h3>❤️ Wishlist</h3>
+            <button class="wishlist-close" onclick="closeWishlist()">&times;</button>
+        </div>
+        <div class="wishlist-items" id="wishlistItems">
+            <p class="empty-wishlist">Your wishlist is empty</p>
+        </div>
+    </div>
+    <div class="wishlist-overlay" id="wishlistOverlay" onclick="closeWishlist()"></div>
+    
+    <!-- ========== POPUP MODAL ========== -->
+    <div class="modal-overlay" id="productModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Popup content loaded by JS -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== LOYALTY BADGE ========== -->
+    <div class="loyalty-badge" id="loyaltyBadge" style="display:none;">
+        <i class="fas fa-star"></i>
+        <span>Loyalty Points: <strong id="loyaltyPoints">0</strong></span>
+    </div>
+    
+    <!-- ========== WHATSAPP BUTTON ========== -->
+    <a href="https://web.whatsapp.com/" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- ========== SCRIPTS ========== -->
+    <script src="script.js"></script>
+</body>
+</html>
